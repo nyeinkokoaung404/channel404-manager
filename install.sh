@@ -34,9 +34,6 @@ if [[ ${#MISSING[@]} -gt 0 ]]; then
     apt-get install -y "${MISSING[@]}" >/dev/null 2>&1 || fail "Cannot install: ${MISSING[*]}. Install them manually and re-run."
 fi
 
-# Version to install: the first argument (e.g. v1.0.5), or the
-# latest release when no argument is given. A bare number gets
-# the "v" prefix (1.0.5 -> v1.0.5).
 if [[ -n "${1:-}" ]]; then
     case "$1" in
         v*) TAG="$1" ;;

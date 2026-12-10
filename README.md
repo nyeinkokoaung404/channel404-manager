@@ -34,6 +34,13 @@ bash <(curl -Ls https://raw.githubusercontent.com/nyeinkokoaung404/channel404-ma
 
 *(Once installed, simply type `menu` in your terminal to launch the interface!)*
 
+### Install a Specific Version
+By default the installer fetches the latest release. To install a specific version, pass it as an argument:
+
+```bash
+bash <(curl -Ls https://raw.githubusercontent.com/nyeinkokoaung404/channel404-manager/main/install.sh) v1.0.5
+```
+
 ---
 
 ## 🌟 Elite Features

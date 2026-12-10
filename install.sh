@@ -4,8 +4,6 @@
 set -u
 
 REPO="nyeinkokoaung404/channel404-manager"
-TAG="v1.0.5"
-RELEASE_BASE="${C404_RELEASE_BASE:-https://github.com/$REPO/releases/download/$TAG}"
 MENU_BIN="${MENU_BIN:-/usr/local/bin/menu}"
 
 fail() { echo "❌ $*" >&2; exit 1; }
@@ -26,10 +24,6 @@ case "$ARCH" in
     *) fail "Unsupported architecture: $ARCH — Channel404 Manager ships amd64 and arm64 binaries only." ;;
 esac
 
-APP_FILE="channel404-linux-$ARCH"
-APP_URL="${C404_APP_URL:-$RELEASE_BASE/$APP_FILE}"
-SHA256SUMS_URL="${C404_SHA256SUMS_URL:-$RELEASE_BASE/SHA256SUMS}"
-
 MISSING=()
 for cmd in curl sha256sum; do
     command -v "$cmd" >/dev/null 2>&1 || MISSING+=("$cmd")
@@ -40,11 +34,35 @@ if [[ ${#MISSING[@]} -gt 0 ]]; then
     apt-get install -y "${MISSING[@]}" >/dev/null 2>&1 || fail "Cannot install: ${MISSING[*]}. Install them manually and re-run."
 fi
 
+# Version to install: the first argument (e.g. v1.0.5), or the
+# latest release when no argument is given. A bare number gets
+# the "v" prefix (1.0.5 -> v1.0.5).
+if [[ -n "${1:-}" ]]; then
+    case "$1" in
+        v*) TAG="$1" ;;
+        *)  TAG="v$1" ;;
+    esac
+else
+    info "Finding the latest release ..."
+    LATEST_URL="$(curl -Ls -o /dev/null -w '%{url_effective}' "https://github.com/$REPO/releases/latest")" || LATEST_URL=""
+    TAG="${LATEST_URL##*/}"
+    case "$TAG" in
+        v[0-9]*) ;;
+        *) fail "Could not determine the latest release (check the network and that releases exist)." ;;
+    esac
+fi
+info "Installing Channel404 Manager $TAG ..."
+
+RELEASE_BASE="${C404_RELEASE_BASE:-https://github.com/$REPO/releases/download/$TAG}"
+APP_FILE="channel404-linux-$ARCH"
+APP_URL="${C404_APP_URL:-$RELEASE_BASE/$APP_FILE}"
+SHA256SUMS_URL="${C404_SHA256SUMS_URL:-$RELEASE_BASE/SHA256SUMS}"
+
 TMP_DIR="$(mktemp -d)" || fail "Cannot create temp dir."
 trap 'rm -rf "$TMP_DIR"' EXIT
 
 info "Downloading $APP_FILE ($ARCH) ..."
-curl -fLsS -o "$TMP_DIR/$APP_FILE" "$APP_URL" || fail "Download failed: $APP_URL — is the v$TAG release published yet?"
+curl -fLsS -o "$TMP_DIR/$APP_FILE" "$APP_URL" || fail "Download failed: $APP_URL — is the $TAG release published yet?"
 
 if [[ -n "${C404_APP_SHA256:-}" ]]; then
     APP_SHA256="$C404_APP_SHA256"

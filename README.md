@@ -1,6 +1,6 @@
 <div align="center">
   <img src="https://img.shields.io/badge/Channel404-Manager-blue?style=for-the-badge&logo=shield" alt="Channel404" />
-  <h1>🦅 Channel 404 Manager v4.0.0</h1>
+  <h1>🇲🇲 Channel 404 Manager v4.0.0</h1>
   <p><b>The ultimate, lightning-fast, and beautiful terminal UI manager for VPN tunneling, protocol deployments, and advanced user administration on Linux servers.</b></p>
   
   <a href="https://github.com/nyeinkokoaung404/channel404-manager/releases">

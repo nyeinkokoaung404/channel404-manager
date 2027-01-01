@@ -8,7 +8,7 @@
   </a>
   <img src="https://img.shields.io/badge/platform-linux-lightgrey?style=flat-square" alt="Platform">
   <img src="https://img.shields.io/badge/bash-%3E%3D4.0-yellow?style=flat-square&logo=gnu-bash" alt="Bash">
-  <a href="https://t.me/premium_channel_404">
+  <a href="https://t.me/premium_channel404">
     <img src="https://img.shields.io/badge/Telegram-Channel-blue?style=flat-square&logo=telegram" alt="Telegram">
   </a>
 </div>
@@ -82,7 +82,7 @@ Easily spin up entire tunneling infrastructures onto your server without touchin
 
 ## 💬 Community & Support
 
-* **Telegram Channel:** [CHANNEL 404 🇲🇲](https://t.me/premium_channel_404) - Join for updates and support!
+* **Telegram Channel:** [CHANNEL 404 🇲🇲](https://t.me/premium_channel404) - Join for updates and support!
 * **Donations:** If you find this project useful and want to support its development, you can contribute via:
     * **Binance ID:** `1163863547`
     * **USDT (TRC20):** `TPseccFrucyEcLF9vbNsgWbyjZqYmT3H61`
